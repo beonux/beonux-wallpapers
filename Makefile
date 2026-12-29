@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: MIT OR Apache-2.0
+.PHONY: help check test publish-check install verify-install overview jpeg
+
+export PYTHONDONTWRITEBYTECODE := 1
+PREFIX ?= /usr
+DESTDIR ?=
+SHARE = $(DESTDIR)$(PREFIX)/share
+
+help: ## List the tasks
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
+
+check: ## The pictures, their sources and the pages
+	@python3 scripts/check.py
+	@python3 scripts/check-readme.py
+	@python3 scripts/check-name.py
+	@python3 scripts/check-diagrams.py
+	@bash -n PKGBUILD
+	@echo "check: passed"
+
+test: check verify-install ## Everything CI runs except ruff: the checks, a trial installation, and the tests with their coverage
+	@python3 scripts/coverage.py
+
+publish-check: test ## Also what must be decided before anyone else gets the files
+	@python3 scripts/check.py --publish
+
+install: ## Copy the pictures; PREFIX and DESTDIR say where
+	@install -d "$(SHARE)/beonux/wallpapers" "$(SHARE)/licenses/beonux-wallpapers"
+	@install -m0644 jpeg/*.jpg "$(SHARE)/beonux/wallpapers/"
+	@install -m0644 LICENSE LICENSES/*.txt data/wallpapers.toml "$(SHARE)/licenses/beonux-wallpapers/"
+
+verify-install: ## Install into an empty folder and compare every picture
+	@stage="$$(mktemp -d)" && trap 'rm -rf "$$stage"' EXIT && \
+		$(MAKE) -s install DESTDIR="$$stage" && \
+		for f in jpeg/*.jpg; do cmp "$$f" "$$stage$(PREFIX)/share/beonux/wallpapers/$${f#jpeg/}" || exit 1; done && \
+		echo "verify-install: passed"
+
+jpeg: ## Make the copies that are installed from the PNG masters (ImageMagick); a changed copy needs a new version
+	@for f in wallpapers/*.png; do n="$${f#wallpapers/}"; \
+		magick "$$f" -strip -sampling-factor 1x1 -quality 93 "jpeg/$${n%.png}.jpg" || exit 1; done
+	@cd jpeg && shasum -a 256 *.jpg > SHA256SUMS
+
+overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
+	@magick montage $(foreach n,balloon peak bay gold,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
+		-resize 960x -geometry +8+8 -tile 2x -strip -quality 88 .github/overview.jpg

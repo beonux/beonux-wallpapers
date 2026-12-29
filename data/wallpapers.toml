@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# Every wallpaper, where it comes from and why we may share it. scripts/check.py reads this file.
+version = "0.0.1"
+width = 6016
+height = 3384
+# The licence of our own work: the crop, the colours and the golden light. Chosen by the owner on 29 December 2026.
+our_licence = "CC0-1.0"
+
+[wallpapers.balloon]
+title = "Balloon"
+source = "Blue umbrella parachute, by StockSnap, published on Pixabay on 6 August 2017"
+address = "https://pixabay.com/photos/blue-umbrella-parachute-2602906/"
+original_sha1 = "3a8774e02ea45f2fa8a6243a3be8f36d3d02c08c"
+licence = "CC0-1.0"
+evidence = "https://web.archive.org/web/20170817144456/https://pixabay.com/en/service/terms/"
+
+[wallpapers.peak]
+title = "Peak"
+source = "Morning mood, by Brigitta Schneiter, published on Unsplash on 20 January 2017"
+address = "https://commons.wikimedia.org/wiki/File:Morning_mood_1_(Unsplash).jpg"
+original_sha1 = "5810707bd551e1553ff9825589b6045d311fa71d"
+licence = "CC0-1.0"
+evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+
+[wallpapers.bay]
+title = "Bay"
+source = "Moonlight sun, by Vinicius Amano, published on Unsplash on 8 March 2017"
+address = "https://commons.wikimedia.org/wiki/File:Moonlight_sun_(Unsplash).jpg"
+original_sha1 = "3e487b82a15d99fde0af888154039fa426707274"
+licence = "CC0-1.0"
+evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+
+[wallpapers.gold]
+title = "Golden light"
+source = "Drawn by our own program"
