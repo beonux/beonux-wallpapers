@@ -83,31 +83,31 @@ class Wallpapers(unittest.TestCase):
         """Also before publishing."""
         self.assertIsNone(self.faults("--publish"))
 
-    def test_a_changed_picture(self):
+    def test_a_changed_picture_is_named(self):
         """One byte more is another picture."""
         (self.root / "wallpapers/sea-dark.png").write_bytes(png() + b"x")
         self.assertEqual(self.faults(), "sea-dark.png: not the approved picture")
 
-    def test_another_shape(self):
+    def test_a_picture_of_another_shape_or_depth_is_refused(self):
         """A square, 16 bits, and a file that is no PNG."""
         for data in (png(4, 4), png(bits=16), b"GIF89a"):
             (self.root / "wallpapers/sea-dark.png").write_bytes(data)
             self.sums()
             self.assertEqual(self.faults(), "sea-dark.png: not a PNG of 4 by 2 with 8 bits for each colour")
 
-    def test_another_copy(self):
+    def test_a_copy_of_another_shape_or_kind_is_refused(self):
         """A square, one colour, a PNG under the wrong name, and a file that stops early."""
         for data in (jpeg(4, 4), jpeg(colours=1), png(), b"\xff\xd8\xff"):
             (self.root / "jpeg/sea-dark.jpg").write_bytes(data)
             self.sums()
             self.assertEqual(self.faults(), "sea-dark.jpg: not a JPG of 4 by 2 with 8 bits for each colour")
 
-    def test_a_missing_side_and_an_extra_file(self):
+    def test_a_missing_side_and_an_extra_file_are_named(self):
         """Both are named."""
         (self.root / "wallpapers/sea-light.png").rename(self.root / "wallpapers/sea-noon.png")
         self.assertEqual([line.split(":")[0] for line in self.faults().splitlines()], ["sea-light.png", "sea-noon.png"])
 
-    def test_a_photo_without_evidence_or_with_another_licence(self):
+    def test_a_photo_without_evidence_or_with_another_licence_is_refused(self):
         """A photo needs both."""
         self.facts(evidence="")
         self.assertIn("sea: name the address", self.faults())
@@ -120,7 +120,7 @@ class Wallpapers(unittest.TestCase):
         self.assertIsNone(self.faults())
         self.assertIn("our_licence is empty", self.faults("--publish"))
 
-    def test_the_real_wallpapers(self):
+    def test_the_real_wallpapers_pass_the_check(self):
         """The eight approved files, by the program itself."""
         with mock.patch.object(sys, "argv", ["check.py"]), self.assertRaises(SystemExit) as end:
             runpy.run_path(str(ROOT / "scripts/check.py"), run_name="__main__")
@@ -136,7 +136,7 @@ class Pages(unittest.TestCase):
         self.assertIn(old, text)
         return load(script).faults(text.replace(old, new, 1))
 
-    def test_the_readme(self):
+    def test_each_fault_of_the_readme_is_named(self):
         """Good as it stands; each fault is named."""
         self.assertEqual(self.spoiled("check-readme", "## Install", "## Install"), [])
         for old, new, told in (
@@ -148,12 +148,12 @@ class Pages(unittest.TestCase):
         ):
             self.assertIn(told, " ".join(self.spoiled("check-readme", old, new)))
 
-    def test_the_name(self):
+    def test_a_wrong_name_is_found_outside_code(self):
         """Beonux is written one way, and code keeps its own."""
         name = load("check-name")
         self.assertEqual([word[0] for word in name.wrong("Beonux beonux `beonux`")], ["beonux"])
 
-    def test_diagrams(self):
+    def test_each_diagram_fault_is_counted(self):
         """A diagram of another kind, unfinished, dashed, or drawn with characters."""
         look = load("check-diagrams").faults
         self.assertEqual(len(list(look("```mermaid\npie\nstroke-dasharray\n```\n"))), 5)
