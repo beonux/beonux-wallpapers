@@ -7,7 +7,7 @@
 <h1 align="center">beonux-wallpapers</h1>
 
 <p align="center">
-  Five wallpapers for Beonux, each with a dark and a light side, at 6016 by 3384 pixels.
+  Six wallpapers for Beonux, each with a dark and a light side, at 6016 by 3384 pixels.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-0.0.1.jpg" alt="Four of the five wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a bay under a low sun, and falling golden light." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-0.0.1.jpg" alt="Four of the six wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a bay under a low sun, and falling golden light." width="100%" />
 </p>
 
 ---
@@ -59,7 +59,7 @@
 
 ## Install
 
-Copy the ten JPEG files into `/usr/share/beonux/wallpapers`:
+Copy the twelve JPEG files into `/usr/share/beonux/wallpapers`:
 
 ```sh
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-wallpapers.git
@@ -73,7 +73,7 @@ On Arch Linux and its relatives, `makepkg -si` builds the same files as a packag
 
 ## Requirements
 
-Any program that opens JPEG files. The ten files take about 25 MB once installed. The clone also holds the PNG masters, about 151 MB. A picture takes about 81 MB of memory once it is open, before a desktop makes it smaller for the screen.
+Any program that opens JPEG files. The twelve files take about 30 MB once installed. The clone also holds the PNG masters, about 181 MB. A picture takes about 81 MB of memory once it is open, before a desktop makes it smaller for the screen.
 
 ---
 
@@ -132,6 +132,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Bay | A calm sea, a dark hill and a low sun | Included, dark and light |
 | Golden light | Lines of gold that fall from the top | Included, dark and light |
 | Boat | A man and a black dog in a canoe, on a misty lake | Included, dark and light |
+| Jetty | A wooden jetty and a small boat as the sun comes up | Included, dark and light |
 
 ---
 
@@ -152,8 +153,8 @@ Nothing here runs on your computer, so there is no speed to measure. What counts
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Ten installed files | 24.8 MB | JPEG, quality 93, full colour detail |
-| Ten masters | 151 MB | PNG, 8 bits for each colour |
+| Twelve installed files | 29.5 MB | JPEG, quality 93, full colour detail |
+| Twelve masters | 181 MB | PNG, 8 bits for each colour |
 | Smallest and largest file | 1.2 MB and 4.0 MB | Dark bay and light balloon, JPEG |
 
 See [the sizes](docs/BENCHMARKS.md).
@@ -164,7 +165,7 @@ See [the sizes](docs/BENCHMARKS.md).
 
 - **Made as pairs.** Both sides are the same picture with the same crop. Only the light changes.
 - **Large.** 6016 by 3384 pixels is wider than a 5K screen.
-- **Free photos.** Every photo was published under Creative Commons Zero. The [list of sources](data/wallpapers.toml) names the photographer and the evidence.
+- **Free photos.** Every photo was published under Creative Commons Zero. The [credits](CREDITS.md) name the photographers and the evidence.
 - **Easy to check.** Each file has a fingerprint: [the copies](jpeg/SHA256SUMS), [the masters](wallpapers/SHA256SUMS).
 
 ---
@@ -217,7 +218,8 @@ The repository holds pictures and a few checks. Nothing in it runs after you ins
 
 ## Documentation
 
-- [Where each picture comes from](data/wallpapers.toml)
+- [The photographers and their photos](CREDITS.md)
+- [The full record of each picture](data/wallpapers.toml)
 - [How the pieces fit](docs/ARCHITECTURE.md)
 - [How to work on it](DEVELOPMENT.md)
 - [Handbook](https://wiki.beonux.com/)
@@ -232,4 +234,4 @@ A published file never changes under the same name and version. Names and the fo
 
 ## License
 
-The code is under MIT or Apache-2.0, at your option. The pictures are under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): copy, change or sell them, without asking and without naming us. See [LICENSE](LICENSE).
+The code is under MIT or Apache-2.0, at your option. The pictures are under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): copy, change or sell them, without asking and without naming us. We name the photographers in the [credits](CREDITS.md). See [LICENSE](LICENSE).

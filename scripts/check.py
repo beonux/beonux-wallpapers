@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIDES = ("dark", "light")
-SOURCE = ("address", "original_sha1", "licence", "evidence")
+SOURCE = ("photo", "author", "site", "published", "address", "original_sha1", "licence", "evidence")
 
 
 def png_shape(data):
@@ -66,8 +66,8 @@ def picture_faults(folder, facts):
 def source_faults(facts):
     """A picture that came from someone else needs its address, its fingerprint, a licence and the evidence."""
     for name, about in facts["wallpapers"].items():
-        if "address" not in about:
-            continue
+        if about.get("source"):
+            continue  # drawn by us
         if not all(about.get(key) for key in SOURCE):
             yield f"{name}: name the {', '.join(SOURCE)}"
         elif about["licence"] != "CC0-1.0":
