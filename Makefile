@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: MIT OR Apache-2.0
-.PHONY: help check test publish-check install verify-install overview jpeg
+.PHONY: help check test publish-check install verify-install overview jpeg credits
 
 export PYTHONDONTWRITEBYTECODE := 1
 PREFIX ?= /usr
@@ -12,6 +12,7 @@ help: ## List the tasks
 
 check: ## The pictures, their sources and the pages
 	@python3 scripts/check.py
+	@python3 scripts/credits.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
@@ -28,7 +29,7 @@ publish-check: test ## Also what must be decided before anyone else gets the fil
 install: ## Copy the pictures; PREFIX and DESTDIR say where
 	@install -d "$(SHARE)/beonux/wallpapers" "$(SHARE)/licenses/beonux-wallpapers"
 	@install -m0644 jpeg/*.jpg "$(SHARE)/beonux/wallpapers/"
-	@install -m0644 LICENSE LICENSES/*.txt data/wallpapers.toml "$(SHARE)/licenses/beonux-wallpapers/"
+	@install -m0644 LICENSE LICENSES/*.txt CREDITS.md data/wallpapers.toml "$(SHARE)/licenses/beonux-wallpapers/"
 
 verify-install: ## Install into an empty folder and compare every picture
 	@stage="$$(mktemp -d)" && trap 'rm -rf "$$stage"' EXIT && \
@@ -41,6 +42,9 @@ jpeg: ## Make the copies that are installed from the PNG masters (ImageMagick); 
 		magick "$$f" -strip -sampling-factor 1x1 -quality 93 "jpeg/$${n%.png}.jpg" || exit 1; done
 	@cd jpeg && shasum -a 256 *.jpg > SHA256SUMS
 
+credits: ## Write CREDITS.md from data/wallpapers.toml
+	@python3 scripts/credits.py --write
+
 overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
-	@magick montage $(foreach n,balloon peak bay gold boat,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
+	@magick montage $(foreach n,balloon peak peacock gold boat jetty,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
 		-resize 960x -geometry +8+8 -tile 2x -strip -quality 88 .github/overview.jpg

@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# Every wallpaper, where it comes from and why we may share it. scripts/check.py reads this file.
+# Every wallpaper: whose photo it is, where it comes from and why we may share it. The one record: CREDITS.md is made
+# from it, and it is installed next to the pictures, so that programs and websites can name the photographers.
+# published: the day the photo went online. evidence: the licence of the site at that time. archived: the photo's page then.
 version = "0.0.1"
 width = 6016
 height = 3384
@@ -9,7 +11,10 @@ our_licence = "CC0-1.0"
 
 [wallpapers.balloon]
 title = "Balloon"
-source = "Blue umbrella parachute, by StockSnap, published on Pixabay on 6 August 2017"
+photo = "Blue umbrella parachute"
+author = "StockSnap"
+site = "Pixabay"
+published = "2017-08-06"
 address = "https://pixabay.com/photos/blue-umbrella-parachute-2602906/"
 original_sha1 = "3a8774e02ea45f2fa8a6243a3be8f36d3d02c08c"
 licence = "CC0-1.0"
@@ -17,28 +22,60 @@ evidence = "https://web.archive.org/web/20170817144456/https://pixabay.com/en/se
 
 [wallpapers.peak]
 title = "Peak"
-source = "Morning mood, by Brigitta Schneiter, published on Unsplash on 20 January 2017"
+photo = "Morning mood"
+author = "Brigitta Schneiter"
+author_page = "https://unsplash.com/@brisch27"
+site = "Unsplash"
+published = "2017-01-20"
 address = "https://commons.wikimedia.org/wiki/File:Morning_mood_1_(Unsplash).jpg"
 original_sha1 = "5810707bd551e1553ff9825589b6045d311fa71d"
 licence = "CC0-1.0"
 evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+archived = "https://web.archive.org/web/20170424152935/https://unsplash.com/photos/ZlZlx5SZcCs"
 
-[wallpapers.bay]
-title = "Bay"
-source = "Moonlight sun, by Vinicius Amano, published on Unsplash on 8 March 2017"
-address = "https://commons.wikimedia.org/wiki/File:Moonlight_sun_(Unsplash).jpg"
-original_sha1 = "3e487b82a15d99fde0af888154039fa426707274"
+[wallpapers.peacock]
+title = "Peacock"
+photo = "Peacocking"
+author = "Hannes Wolf"
+author_page = "https://unsplash.com/@hannes_wolf"
+site = "Unsplash"
+published = "2017-03-08"
+address = "https://commons.wikimedia.org/wiki/File:Peacocking_(Unsplash).jpg"
+original_sha1 = "e3122d75711b4e7abecf4e79c8a72da3a6544d62"
 licence = "CC0-1.0"
 evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+archived = "https://web.archive.org/web/20170428175224/https://unsplash.com/photos/-4hRdXCvwd4"
 
 [wallpapers.gold]
 title = "Golden light"
 source = "Drawn by our own program"
+author = "Sebastien Rousseau"
+author_page = "https://sebastienrousseau.com/"
+address = "https://github.com/beonux/beonux-wallpapers"
+licence = "CC0-1.0"
 
 [wallpapers.boat]
 title = "Boat"
-source = "Dog Adventures in Nature, by Teddy Kelley, published on Unsplash on 14 August 2016"
+photo = "Dog Adventures in Nature"
+author = "Teddy Kelley"
+author_page = "https://unsplash.com/@teddykelley"
+site = "Unsplash"
+published = "2016-08-14"
 address = "https://commons.wikimedia.org/wiki/File:Dog_Adventures_in_Nature_(Unsplash).jpg"
 original_sha1 = "c09598615a9ff19580b9c24dd17f5b2b98502692"
 licence = "CC0-1.0"
 evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+archived = "https://web.archive.org/web/20170505052021/https://unsplash.com/photos/81eM-GGHll4"
+
+[wallpapers.jetty]
+title = "Jetty"
+photo = "Photo without a title"
+author = "Johannes Plenio"
+author_page = "https://unsplash.com/@jplenio"
+site = "Unsplash"
+published = "2017-05-24"
+address = "https://commons.wikimedia.org/wiki/File:Johannes_Plenio_2017-05-24_(Unsplash_qkfxBc2NQ18).jpg"
+original_sha1 = "70b6a046154f6ac16ae192a6ca3c422beb4e188f"
+licence = "CC0-1.0"
+evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
+archived = "https://web.archive.org/web/20170623130603/https://unsplash.com/photos/qkfxBc2NQ18"

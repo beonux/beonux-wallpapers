@@ -18,12 +18,21 @@ FACTS = """width = 4
 height = 2
 our_licence = "{ours}"
 [wallpapers.sea]
+title = "Sea"
+photo = "Waves (2)"
+author = "{author}"
+site = "Example"
+published = "2016-05-01"
 address = "https://example.org/"
 original_sha1 = "ab"
 licence = "{licence}"
 evidence = "{evidence}"
 [wallpapers.gold]
+title = "Gold"
 source = "ours"
+author = "{maker}"
+address = "https://example.org/gold"
+licence = "CC0-1.0"
 """
 
 
@@ -64,9 +73,10 @@ class Wallpapers(unittest.TestCase):
         self.sums()
         self.check = load("check")
 
-    def facts(self, ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms"):
+    def facts(self, ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada", maker="Eve"):
         """Write the list of wallpapers."""
-        (self.root / "data/wallpapers.toml").write_text(FACTS.format(ours=ours, licence=licence, evidence=evidence))
+        text = FACTS.format(ours=ours, licence=licence, evidence=evidence, author=author, maker=maker)
+        (self.root / "data/wallpapers.toml").write_text(text)
 
     def sums(self):
         """Write the fingerprints of the files as they are."""
@@ -110,9 +120,16 @@ class Wallpapers(unittest.TestCase):
     def test_a_photo_without_evidence_or_with_another_licence_is_refused(self):
         """A photo needs both."""
         self.facts(evidence="")
-        self.assertIn("sea: name the address", self.faults())
+        self.assertIn("sea: name the photo, author", self.faults())
+        self.facts(author="")
+        self.assertIn("sea: name the photo, author", self.faults())
         self.facts(licence="CC-BY-4.0")
-        self.assertIn("sea: only photos under CC0-1.0", self.faults())
+        self.assertIn("sea: only pictures under CC0-1.0", self.faults())
+
+    def test_a_drawing_without_its_maker_is_refused(self):
+        """Settings names the maker of every picture, also of our own."""
+        self.facts(maker="")
+        self.assertEqual(self.faults(), "gold: name the author, address, licence")
 
     def test_no_licence_of_our_own_stops_publishing_only(self):
         """Work goes on; sharing waits."""
@@ -121,9 +138,47 @@ class Wallpapers(unittest.TestCase):
         self.assertIn("our_licence is empty", self.faults("--publish"))
 
     def test_the_real_wallpapers_pass_the_check(self):
-        """The ten approved files, by the program itself."""
+        """The twelve approved files, by the program itself."""
         with mock.patch.object(sys, "argv", ["check.py"]), self.assertRaises(SystemExit) as end:
             runpy.run_path(str(ROOT / "scripts/check.py"), run_name="__main__")
+        self.assertIsNone(end.exception.code)
+
+
+class Credits(unittest.TestCase):
+    """The page that names the photographers."""
+
+    def setUp(self):
+        """A list with one photo and one drawing."""
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        (self.root / "data").mkdir()
+        text = FACTS.format(ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada",
+                            maker="Eve")
+        text = text.replace('site = "Example"', 'site = "Example"\nauthor_page = "https://example.org/@ada_(1)"')
+        (self.root / "data/wallpapers.toml").write_text(text)
+        self.credits = load("credits")
+
+    def test_a_missing_or_old_page_is_refused_until_it_is_written(self):
+        """Then it passes, and one changed word is seen."""
+        file = self.root / "CREDITS.md"
+        self.assertIn("make credits", self.credits.main([], self.root))
+        self.assertIsNone(self.credits.main(["--write"], self.root))
+        self.assertIsNone(self.credits.main([], self.root))
+        file.write_text(file.read_text(encoding="utf-8").replace("Ada", "Bea"), encoding="utf-8")
+        self.assertIn("make credits", self.credits.main([], self.root))
+
+    def test_the_page_names_and_links_the_photographer(self):
+        """Brackets in an address do not break the link; a drawing has no photographer."""
+        self.credits.main(["--write"], self.root)
+        text = (self.root / "CREDITS.md").read_text(encoding="utf-8")
+        self.assertIn("[Ada](https://example.org/@ada_%281%29) | 2016-05-01, Example", text)
+        self.assertIn("| Gold | None: ours, by Eve |", text)
+
+    def test_the_real_page_is_up_to_date(self):
+        """By the program itself."""
+        with mock.patch.object(sys, "argv", ["credits.py"]), self.assertRaises(SystemExit) as end:
+            runpy.run_path(str(ROOT / "scripts/credits.py"), run_name="__main__")
         self.assertIsNone(end.exception.code)
 
 
