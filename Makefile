@@ -46,5 +46,5 @@ credits: ## Write CREDITS.md from data/wallpapers.toml
 	@python3 scripts/credits.py --write
 
 overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
-	@magick montage $(foreach n,balloon peak bay gold boat jetty,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
+	@magick montage $(foreach n,balloon peak peacock gold boat jetty,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
 		-resize 960x -geometry +8+8 -tile 2x -strip -quality 88 .github/overview.jpg

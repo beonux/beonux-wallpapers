@@ -30,6 +30,9 @@ evidence = "{evidence}"
 [wallpapers.gold]
 title = "Gold"
 source = "ours"
+author = "{maker}"
+address = "https://example.org/gold"
+licence = "CC0-1.0"
 """
 
 
@@ -70,9 +73,9 @@ class Wallpapers(unittest.TestCase):
         self.sums()
         self.check = load("check")
 
-    def facts(self, ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada"):
+    def facts(self, ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada", maker="Eve"):
         """Write the list of wallpapers."""
-        text = FACTS.format(ours=ours, licence=licence, evidence=evidence, author=author)
+        text = FACTS.format(ours=ours, licence=licence, evidence=evidence, author=author, maker=maker)
         (self.root / "data/wallpapers.toml").write_text(text)
 
     def sums(self):
@@ -121,7 +124,12 @@ class Wallpapers(unittest.TestCase):
         self.facts(author="")
         self.assertIn("sea: name the photo, author", self.faults())
         self.facts(licence="CC-BY-4.0")
-        self.assertIn("sea: only photos under CC0-1.0", self.faults())
+        self.assertIn("sea: only pictures under CC0-1.0", self.faults())
+
+    def test_a_drawing_without_its_maker_is_refused(self):
+        """Settings names the maker of every picture, also of our own."""
+        self.facts(maker="")
+        self.assertEqual(self.faults(), "gold: name the author, address, licence")
 
     def test_no_licence_of_our_own_stops_publishing_only(self):
         """Work goes on; sharing waits."""
@@ -145,7 +153,8 @@ class Credits(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
         (self.root / "data").mkdir()
-        text = FACTS.format(ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada")
+        text = FACTS.format(ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada",
+                            maker="Eve")
         text = text.replace('site = "Example"', 'site = "Example"\nauthor_page = "https://example.org/@ada_(1)"')
         (self.root / "data/wallpapers.toml").write_text(text)
         self.credits = load("credits")
@@ -156,7 +165,7 @@ class Credits(unittest.TestCase):
         self.assertIn("make credits", self.credits.main([], self.root))
         self.assertIsNone(self.credits.main(["--write"], self.root))
         self.assertIsNone(self.credits.main([], self.root))
-        file.write_text(file.read_text(encoding="utf-8").replace("Ada", "Eve"), encoding="utf-8")
+        file.write_text(file.read_text(encoding="utf-8").replace("Ada", "Bea"), encoding="utf-8")
         self.assertIn("make credits", self.credits.main([], self.root))
 
     def test_the_page_names_and_links_the_photographer(self):
@@ -164,7 +173,7 @@ class Credits(unittest.TestCase):
         self.credits.main(["--write"], self.root)
         text = (self.root / "CREDITS.md").read_text(encoding="utf-8")
         self.assertIn("[Ada](https://example.org/@ada_%281%29) | 2016-05-01, Example", text)
-        self.assertIn("| Gold | None: ours |", text)
+        self.assertIn("| Gold | None: ours, by Eve |", text)
 
     def test_the_real_page_is_up_to_date(self):
         """By the program itself."""

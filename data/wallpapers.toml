@@ -33,22 +33,26 @@ licence = "CC0-1.0"
 evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
 archived = "https://web.archive.org/web/20170424152935/https://unsplash.com/photos/ZlZlx5SZcCs"
 
-[wallpapers.bay]
-title = "Bay"
-photo = "Moonlight sun"
-author = "Vinicius Amano"
-author_page = "https://unsplash.com/@viniciusamano"
+[wallpapers.peacock]
+title = "Peacock"
+photo = "Peacocking"
+author = "Hannes Wolf"
+author_page = "https://unsplash.com/@hannes_wolf"
 site = "Unsplash"
 published = "2017-03-08"
-address = "https://commons.wikimedia.org/wiki/File:Moonlight_sun_(Unsplash).jpg"
-original_sha1 = "3e487b82a15d99fde0af888154039fa426707274"
+address = "https://commons.wikimedia.org/wiki/File:Peacocking_(Unsplash).jpg"
+original_sha1 = "e3122d75711b4e7abecf4e79c8a72da3a6544d62"
 licence = "CC0-1.0"
 evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
-archived = "https://web.archive.org/web/20170428172658/https://unsplash.com/photos/onHHUEvIwVc"
+archived = "https://web.archive.org/web/20170428175224/https://unsplash.com/photos/-4hRdXCvwd4"
 
 [wallpapers.gold]
 title = "Golden light"
 source = "Drawn by our own program"
+author = "Sebastien Rousseau"
+author_page = "https://sebastienrousseau.com/"
+address = "https://github.com/beonux/beonux-wallpapers"
+licence = "CC0-1.0"
 
 [wallpapers.boat]
 title = "Boat"

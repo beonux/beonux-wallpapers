@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SIDES = ("dark", "light")
+DRAWING = ("author", "address", "licence")
 SOURCE = ("photo", "author", "site", "published", "address", "original_sha1", "licence", "evidence")
 
 
@@ -64,14 +65,13 @@ def picture_faults(folder, facts):
 
 
 def source_faults(facts):
-    """A picture that came from someone else needs its address, its fingerprint, a licence and the evidence."""
+    """Every picture needs its author, address and licence; a photo also its fingerprint and the evidence."""
     for name, about in facts["wallpapers"].items():
-        if about.get("source"):
-            continue  # drawn by us
-        if not all(about.get(key) for key in SOURCE):
-            yield f"{name}: name the {', '.join(SOURCE)}"
+        needed = DRAWING if about.get("source") else SOURCE  # we drew it, or it is a photo
+        if not all(about.get(key) for key in needed):
+            yield f"{name}: name the {', '.join(needed)}"
         elif about["licence"] != "CC0-1.0":
-            yield f"{name}: only photos under CC0-1.0 are free worldwide"
+            yield f"{name}: only pictures under CC0-1.0 are free worldwide"
 
 
 def main(args, root=ROOT):

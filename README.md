@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-0.0.1.jpg" alt="Four of the six wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a bay under a low sun, and falling golden light." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-six-0.0.1.jpg" alt="The six wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a peacock, falling golden light, a man and a dog in a canoe, and a jetty at sunrise." width="100%" />
 </p>
 
 ---
@@ -129,7 +129,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | :--- | :--- | :--- |
 | Balloon | Looking up into a hot-air balloon, blue and violet | Included, dark and light |
 | Peak | Snowy mountains as the sun comes up | Included, dark and light |
-| Bay | A calm sea, a dark hill and a low sun | Included, dark and light |
+| Peacock | A peacock in front of its open tail, blue and green | Included, dark and light |
 | Golden light | Lines of gold that fall from the top | Included, dark and light |
 | Boat | A man and a black dog in a canoe, on a misty lake | Included, dark and light |
 | Jetty | A wooden jetty and a small boat as the sun comes up | Included, dark and light |
@@ -153,9 +153,9 @@ Nothing here runs on your computer, so there is no speed to measure. What counts
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Twelve installed files | 29.5 MB | JPEG, quality 93, full colour detail |
-| Twelve masters | 181 MB | PNG, 8 bits for each colour |
-| Smallest and largest file | 1.2 MB and 4.0 MB | Dark bay and light balloon, JPEG |
+| Twelve installed files | 33.0 MB | JPEG, quality 93, full colour detail |
+| Twelve masters | 192 MB | PNG, 8 bits for each colour |
+| Smallest and largest file | 1.3 MB and 4.0 MB | Dark peak and light balloon, JPEG |
 
 See [the sizes](docs/BENCHMARKS.md).
 
@@ -195,7 +195,7 @@ cd jpeg && shasum -a 256 -c SHA256SUMS
 ## When not to use beonux-wallpapers
 
 - Your screen is wider than 6016 pixels: the picture has to be enlarged.
-- You need a picture that is sharp up close. Bay comes from a photo 2,500 pixels wide, so it is soft.
+- You need every part sharp up close. Boat comes from a photo 5,437 pixels wide, so it is slightly enlarged. In peacock, only the head and the near feathers are in focus.
 - You put dark text straight on the picture. Light balloon and light peak have deep dark areas.
 
 ---

@@ -38,8 +38,9 @@ def link(text, address):
 
 def row(about):
     """One line of the table; a picture that we drew has no photographer."""
-    if "author" not in about:
-        return f"| {about['title']} | None: {about['source'].lower()} | | | CC0 1.0 | |"
+    if "source" in about:
+        drawn = f"None: {about['source'].lower()}, by {link(about['author'], about.get('author_page'))}"
+        return f"| {about['title']} | {drawn} | | | CC0 1.0 | |"
     proof = [link("terms", about["evidence"]), *([link("photo", about["archived"])] if "archived" in about else [])]
     photographer = link(about["author"], about.get("author_page"))
     photo = link(about["photo"], about["address"])
