@@ -136,7 +136,7 @@ class Pages(unittest.TestCase):
         self.assertIn(old, text)
         return load(script).faults(text.replace(old, new, 1))
 
-    def test_each_fault_of_the_readme_is_named(self):
+    def test_each_fault_of_a_readme_is_told(self):
         """Good as it stands; each fault is named."""
         self.assertEqual(self.spoiled("check-readme", "## Install", "## Install"), [])
         for old, new, told in (
@@ -153,7 +153,7 @@ class Pages(unittest.TestCase):
         name = load("check-name")
         self.assertEqual([word[0] for word in name.wrong("Beonux beonux `beonux`")], ["beonux"])
 
-    def test_each_diagram_fault_is_counted(self):
+    def test_each_fault_of_a_diagram_is_told(self):
         """A diagram of another kind, unfinished, dashed, or drawn with characters."""
         look = load("check-diagrams").faults
         self.assertEqual(len(list(look("```mermaid\npie\nstroke-dasharray\n```\n"))), 5)
