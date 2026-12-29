@@ -10,6 +10,7 @@ The PNG masters:
 | Peak | 13.6 MB | 17.9 MB |
 | Bay | 11.5 MB | 11.8 MB |
 | Golden light | 10.9 MB | 10.7 MB |
+| Boat | 16.5 MB | 20.1 MB |
 
 The JPEG copies, which are installed:
 
@@ -19,6 +20,7 @@ The JPEG copies, which are installed:
 | Peak | 1.3 MB | 3.1 MB | 49.0 and 44.3 dB |
 | Bay | 1.2 MB | 1.4 MB | 50.6 and 50.6 dB |
 | Golden light | 3.2 MB | 2.6 MB | 47.9 and 49.4 dB |
+| Boat | 2.0 MB | 3.1 MB | 48.2 and 45.8 dB |
 
 Closeness is the peak signal-to-noise ratio, from `magick compare -metric PSNR`. Higher is closer.
 

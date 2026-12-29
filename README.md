@@ -7,7 +7,7 @@
 <h1 align="center">beonux-wallpapers</h1>
 
 <p align="center">
-  Four wallpapers for Beonux, each with a dark and a light side, at 6016 by 3384 pixels.
+  Five wallpapers for Beonux, each with a dark and a light side, at 6016 by 3384 pixels.
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-0.0.1.jpg" alt="The four wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a bay under a low sun, and falling golden light." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-wallpapers/v1/images/overview-0.0.1.jpg" alt="Four of the five wallpapers, dark on the left and light on the right: the inside of a hot-air balloon, snowy peaks at dawn, a bay under a low sun, and falling golden light." width="100%" />
 </p>
 
 ---
@@ -59,7 +59,7 @@
 
 ## Install
 
-Copy the eight JPEG files into `/usr/share/beonux/wallpapers`:
+Copy the ten JPEG files into `/usr/share/beonux/wallpapers`:
 
 ```sh
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-wallpapers.git
@@ -73,7 +73,7 @@ On Arch Linux and its relatives, `makepkg -si` builds the same files as a packag
 
 ## Requirements
 
-Any program that opens JPEG files. The eight files take about 20 MB once installed. The clone also holds the PNG masters, about 115 MB. A picture takes about 81 MB of memory once it is open, before a desktop makes it smaller for the screen.
+Any program that opens JPEG files. The ten files take about 25 MB once installed. The clone also holds the PNG masters, about 151 MB. A picture takes about 81 MB of memory once it is open, before a desktop makes it smaller for the screen.
 
 ---
 
@@ -131,6 +131,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Peak | Snowy mountains as the sun comes up | Included, dark and light |
 | Bay | A calm sea, a dark hill and a low sun | Included, dark and light |
 | Golden light | Lines of gold that fall from the top | Included, dark and light |
+| Boat | A man and a black dog in a canoe, on a misty lake | Included, dark and light |
 
 ---
 
@@ -151,8 +152,8 @@ Nothing here runs on your computer, so there is no speed to measure. What counts
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Eight installed files | 19.6 MB | JPEG, quality 93, full colour detail |
-| Eight masters | 115 MB | PNG, 8 bits for each colour |
+| Ten installed files | 24.8 MB | JPEG, quality 93, full colour detail |
+| Ten masters | 151 MB | PNG, 8 bits for each colour |
 | Smallest and largest file | 1.2 MB and 4.0 MB | Dark bay and light balloon, JPEG |
 
 See [the sizes](docs/BENCHMARKS.md).

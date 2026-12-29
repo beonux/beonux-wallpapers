@@ -12,9 +12,9 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 2. Pictures in wallpapers/ and jpeg/
 
-The original photos of balloon, peak and bay were published under Creative
-Commons Zero (CC0 1.0). data/wallpapers.toml names each photographer and the
-evidence.
+The original photos of balloon, peak, bay and boat were published under
+Creative Commons Zero (CC0 1.0). data/wallpapers.toml names each photographer
+and the evidence.
 
 Our own work on them (the crop, the colours and the golden light) is under
 the same terms (LICENSES/CC0-1.0.txt). You may copy, change and sell the

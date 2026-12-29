@@ -121,7 +121,7 @@ class Wallpapers(unittest.TestCase):
         self.assertIn("our_licence is empty", self.faults("--publish"))
 
     def test_the_real_wallpapers_pass_the_check(self):
-        """The eight approved files, by the program itself."""
+        """The ten approved files, by the program itself."""
         with mock.patch.object(sys, "argv", ["check.py"]), self.assertRaises(SystemExit) as end:
             runpy.run_path(str(ROOT / "scripts/check.py"), run_name="__main__")
         self.assertIsNone(end.exception.code)

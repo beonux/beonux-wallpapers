@@ -2,7 +2,7 @@
 pkgname=beonux-wallpapers
 pkgver=0.0.1
 pkgrel=1
-pkgdesc='Four wallpapers for Beonux, each for dark and light'
+pkgdesc='Five wallpapers for Beonux, each for dark and light'
 arch=('any')
 url='https://github.com/beonux/beonux-wallpapers'
 license=('CC0-1.0 AND (MIT OR Apache-2.0)')
