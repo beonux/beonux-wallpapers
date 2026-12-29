@@ -34,3 +34,11 @@ evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/lice
 [wallpapers.gold]
 title = "Golden light"
 source = "Drawn by our own program"
+
+[wallpapers.boat]
+title = "Boat"
+source = "Dog Adventures in Nature, by Teddy Kelley, published on Unsplash on 14 August 2016"
+address = "https://commons.wikimedia.org/wiki/File:Dog_Adventures_in_Nature_(Unsplash).jpg"
+original_sha1 = "c09598615a9ff19580b9c24dd17f5b2b98502692"
+licence = "CC0-1.0"
+evidence = "https://web.archive.org/web/20170502220910/https://unsplash.com/license"
