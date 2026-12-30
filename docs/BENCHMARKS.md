@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<!-- Made by `make sizes` from the pictures. Do not change it by hand. -->
 
 # Sizes
 
@@ -24,6 +25,8 @@ The JPEG copies, which are installed:
 | Boat | 2.0 MB | 3.1 MB | 48.2 and 45.8 dB |
 | Jetty | 2.1 MB | 2.7 MB | 46.5 and 45.8 dB |
 
-Closeness is the peak signal-to-noise ratio, from `magick compare -metric PSNR`. Higher is closer.
+Together the installed pictures take 33.0 MB. `make check` fails when a copy is over 4.5 MB, or less than 44 dB close to its master.
 
-Read with `ls -l wallpapers jpeg` on 29 December 2026. One MB is a million bytes. An open picture takes 6016 × 3384 × 4 bytes, about 81 MB. How a desktop handles that is not measured yet.
+Closeness is the peak signal-to-noise ratio, from `magick compare -metric PSNR`. Higher is closer. `make measure` takes it again.
+
+One MB is a million bytes. An open picture takes 6016 × 3384 × 4 bytes, about 81 MB. How a desktop handles that is not measured yet.

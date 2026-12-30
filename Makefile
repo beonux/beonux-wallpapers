@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: MIT OR Apache-2.0
-.PHONY: help check test publish-check install verify-install overview jpeg credits
+.PHONY: help check test publish-check install verify-install overview jpeg credits sizes measure
 
 export PYTHONDONTWRITEBYTECODE := 1
 PREFIX ?= /usr
@@ -13,6 +13,7 @@ help: ## List the tasks
 check: ## The pictures, their sources and the pages
 	@python3 scripts/check.py
 	@python3 scripts/credits.py
+	@python3 scripts/sizes.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
@@ -44,6 +45,12 @@ jpeg: ## Make the copies that are installed from the PNG masters (ImageMagick); 
 
 credits: ## Write CREDITS.md from data/wallpapers.toml
 	@python3 scripts/credits.py --write
+
+sizes: ## Write docs/BENCHMARKS.md from the pictures
+	@python3 scripts/sizes.py --write
+
+measure: ## Compare each JPEG with its master again (ImageMagick)
+	@python3 scripts/sizes.py --measure
 
 overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
 	@magick montage $(foreach n,balloon peak peacock gold boat jetty,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
