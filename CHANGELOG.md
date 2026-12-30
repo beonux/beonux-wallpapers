@@ -9,3 +9,4 @@
 - PNG masters, and JPEG copies about six times smaller, which are installed.
 - A check that every file is the approved one, and a trial installation.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
+- Keep every program within 500 lines and every function within 60, held by a test.
