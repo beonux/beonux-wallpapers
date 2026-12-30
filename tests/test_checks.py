@@ -153,8 +153,7 @@ class Credits(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
         (self.root / "data").mkdir()
-        text = FACTS.format(ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada",
-                            maker="Eve")
+        text = FACTS.format(ours="CC0-1.0", licence="CC0-1.0", evidence="https://example.org/terms", author="Ada", maker="Eve")
         text = text.replace('site = "Example"', 'site = "Example"\nauthor_page = "https://example.org/@ada_(1)"')
         (self.root / "data/wallpapers.toml").write_text(text)
         self.credits = load("credits")

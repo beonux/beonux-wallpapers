@@ -36,3 +36,4 @@ jobs:
       - run: python3 -m venv "$RUNNER_TEMP/lint"
       - run: '"$RUNNER_TEMP/lint/bin/pip" install --quiet --require-hashes --no-deps --only-binary :all: -r .github/ruff.txt'
       - run: '"$RUNNER_TEMP/lint/bin/ruff" check .'
+      - run: '"$RUNNER_TEMP/lint/bin/ruff" format --check .'

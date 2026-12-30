@@ -4,6 +4,7 @@
 
 ## [0.0.1] - unreleased
 
+- Hold the format of the Python code in CI, next to its style.
 - Six wallpapers: balloon, peak, peacock, golden light, boat and jetty, each dark and light, 6016 by 3384 pixels.
 - Credits for every photographer, with the source, the licence and the evidence. They are installed with the pictures. The finished pictures are under CC0 1.0.
 - PNG masters, and JPEG copies about six times smaller, which are installed.

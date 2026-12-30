@@ -3,7 +3,7 @@
 # Contributing to beonux-wallpapers
 
 1. Branch from the latest `feat/v<next-version>`, never from `main`.
-2. Run `make test` and `ruff check .`. A change to a script comes with a test that fails without it.
+2. Run `make test`, `ruff check .` and `ruff format --check .`. A change to a script comes with a test that fails without it.
 3. Add no dependency.
 4. Sign your commits, and sign them off with `git commit -s`.
 
