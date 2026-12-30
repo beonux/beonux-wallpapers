@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report a defect or unexpected behaviour
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the issue and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Name the wallpaper, dark or light, your screen and its size, and the program that shows it.
+    validations:
+      required: true
