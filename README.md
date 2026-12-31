@@ -225,6 +225,7 @@ The repository holds pictures and a few checks. Nothing in it runs after you ins
 
 ## Documentation
 
+- [How to choose, install and remove them](docs/USER-MANUAL.md)
 - [The photographers and their photos](CREDITS.md)
 - [The full record of each picture](data/wallpapers.toml)
 - [How the pieces fit](docs/ARCHITECTURE.md)

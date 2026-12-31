@@ -11,6 +11,10 @@
 
 ### Changes
 
+- A manual: choose a picture, install the six on another Linux, and remove them.
+- Refuse to release a version whose heading still says that it is not released.
+- Hold every package that a check installs by its checksum.
+- Refuse a form for reports that GitHub cannot read.
 - Build the package in a clean Arch Linux for every push, install it and compare every picture.
 - Take every size in the README from the pictures: it said 30 MB on one line and 33 MB on another. `make check` compares them, and the version in `PKGBUILD`.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.

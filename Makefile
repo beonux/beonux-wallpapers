@@ -28,7 +28,7 @@ check: ## The pictures, their sources and the pages
 	@bash -n PKGBUILD
 	@echo "check: passed"
 
-test: check verify-install ## Everything CI runs except ruff: the checks, a trial installation, and the tests with their coverage
+test: check verify-install ## The checks, a trial installation, and the tests with their coverage. DEVELOPMENT.md says what CI adds
 	@python3 scripts/coverage.py
 
 publish-check: test ## Also what must be decided before anyone else gets the files

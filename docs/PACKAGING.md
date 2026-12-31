@@ -21,6 +21,10 @@ Nothing is released yet. The names below are those that a release will have.
 
 A signed tag starts the same program on GitHub. It makes a draft, and the owner publishes it. Two steps run only then, so a rehearsal cannot show them: the signature that says who built the files, and the draft itself.
 
+## Taking it away
+
+No target of the Makefile removes an installation. `/usr/share/beonux/wallpapers` also holds pictures of the system, so nothing may delete that folder. A package manager knows its own files. For a copy made with `make install`, [the manual](USER-MANUAL.md#remove-them) has a command that names each file.
+
 ## On Arch Linux
 
 [PKGBUILD](../PKGBUILD) makes a package of this folder with `makepkg`. CI does that for every push in a clean Arch Linux: it installs the package, compares every picture, and takes it away again. `make check` holds its version. [Decision 4](adr/0004-one-recipe-and-an-archive.md) says why there is no recipe for another system.
