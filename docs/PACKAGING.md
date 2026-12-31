@@ -23,4 +23,4 @@ A signed tag starts the same program on GitHub. It makes a draft, and the owner 
 
 ## On Arch Linux
 
-[PKGBUILD](../PKGBUILD) makes a package of this folder with `makepkg`. CI does that for every push in a clean Arch Linux: it installs the package, compares every picture, and takes it away again. `make check` holds its version.
+[PKGBUILD](../PKGBUILD) makes a package of this folder with `makepkg`. CI does that for every push in a clean Arch Linux: it installs the package, compares every picture, and takes it away again. `make check` holds its version. [Decision 4](adr/0004-one-recipe-and-an-archive.md) says why there is no recipe for another system.
