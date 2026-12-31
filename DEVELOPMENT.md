@@ -15,6 +15,10 @@ You need Python 3.12 or newer, Git and Make. `make help` lists the tasks.
 
 The check reads the head of each picture, so `fuzz/` tries random files against it. `make test` plays the kept ones again. There are no proofs, because nothing here decides anything.
 
+## What the checks cover
+
+The checks run on Ubuntu alone. The repository holds pictures, and Beonux, which installs them, is a Linux system. The pictures themselves are the same on every computer.
+
 ## In a container
 
 An editor that knows dev containers opens this repository with everything that `make test` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it.
