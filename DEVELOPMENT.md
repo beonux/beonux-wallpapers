@@ -11,5 +11,10 @@ You need Python 3.12 or newer, Git and Make. `make help` lists the tasks.
 - `make sizes` writes `docs/BENCHMARKS.md` again without measuring.
 - `make credits` writes `CREDITS.md` from `data/wallpapers.toml`.
 - `make overview` draws the picture of the README. It needs ImageMagick.
+- `make release` makes every file of a release twice and compares. It sends nothing.
 
-There is no fuzzing, because no program here reads a file from outside. There are no proofs, because nothing here decides anything.
+The check reads the head of each picture, so `fuzz/` tries random files against it. `make test` plays the kept ones again. There are no proofs, because nothing here decides anything.
+
+## In a container
+
+An editor that knows dev containers opens this repository with everything that `make test` needs. The image is Ubuntu 26.04, held by its checksum, and CI builds and uses it.

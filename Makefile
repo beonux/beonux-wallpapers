@@ -18,6 +18,9 @@ check: ## The pictures, their sources and the pages
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_form.py
+	@python3 -I scripts/check_spelling.py
+	@python3 -I scripts/check_complexity.py
 	@python3 -I scripts/check_versions.py
 	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check-diagrams.py
@@ -58,3 +61,7 @@ measure: ## Compare each JPEG with its master again (ImageMagick)
 overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
 	@magick montage $(foreach n,balloon peak peacock gold boat jetty,wallpapers/$(n)-dark.png wallpapers/$(n)-light.png) \
 		-resize 960x -geometry +8+8 -tile 2x -strip -quality 88 .github/overview.jpg
+
+.PHONY: release
+release: ## Make every file of a release twice, and compare. It sends nothing
+	@python3 scripts/release.py try

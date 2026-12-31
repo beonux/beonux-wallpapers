@@ -1,0 +1,5 @@
+# What scripts/release.py makes. The result comes from `make` in the packed source.
+name = "beonux-wallpapers"
+make = ["install", "DESTDIR=result"]
+folder = "result/usr"
+holds = "pictures"

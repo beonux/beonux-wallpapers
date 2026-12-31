@@ -4,6 +4,13 @@
 
 ## [0.0.1] - unreleased
 
+### Highlights
+
+* **Six wallpapers, each for light and dark**: 6016 by 3384 pixels, from a balloon at night to a jetty on a quiet lake.
+* **Free for any use**: the pictures are under CC0 1.0, and every photographer is named.
+
+### Changes
+
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.

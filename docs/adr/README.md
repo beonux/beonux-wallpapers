@@ -6,3 +6,4 @@ Each record says what was decided, why, and what follows from it. A decision tha
 
 - [1. Give the finished pictures away](0001-give-the-finished-pictures-away.md)
 - [2. Install JPEG copies](0002-install-jpeg-copies.md)
+- [3. One program makes the release](0003-one-program-makes-the-release.md)
