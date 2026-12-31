@@ -12,6 +12,7 @@ Standard library only.
 """
 
 import hashlib
+import re
 import subprocess
 import sys
 import tomllib
@@ -23,6 +24,8 @@ LOOKS = ("dark", "light")
 FOLDERS = (("wallpapers", "png"), ("jpeg", "jpg"))
 # What a person waits for and keeps on the disk, and how much of the picture must be left.
 LARGEST, LEAST = 4_500_000, 44.0
+# REUSE-IgnoreStart: the two texts begin with the licence of the files that this program writes.
+RECORD = "# SPDX-License-Identifier: MIT OR Apache-2.0\n# Made by `make measure`.\n"
 PAGE = """<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <!-- Made by `make sizes` from the pictures. Do not change it by hand. -->
 
@@ -33,6 +36,8 @@ The PNG masters:
 | File | Dark | Light |
 | :--- | ---: | ---: |
 {masters}
+Together the masters take {all_masters}.
+
 The JPEG copies, which are installed:
 
 | File | Dark | Light | Closeness to the master, dark and light |
@@ -44,6 +49,7 @@ Closeness is the peak signal-to-noise ratio, from `magick compare -metric PSNR`.
 
 One MB is a million bytes. An open picture takes {width} × {height} × 4 bytes, about {open_size}. How a desktop handles that is not measured yet.
 """
+# REUSE-IgnoreEnd
 
 
 def megabytes(size, places=1):
@@ -68,18 +74,20 @@ def measure(root, name):
 
 def page(root, facts, closeness):
     """The whole of docs/BENCHMARKS.md."""
-    masters, copies, total = "", "", 0
+    masters, copies, total, heavy = "", "", 0, 0
     for name, about in facts["wallpapers"].items():
         png, jpeg = ([(root / f"{folder}/{name}-{look}.{end}").stat().st_size for look in LOOKS] for folder, end in FOLDERS)
         close = " and ".join(str(closeness[f"{name}-{look}"]["decibels"]) for look in LOOKS)
         masters += f"| {about['title']} | {megabytes(png[0])} | {megabytes(png[1])} |\n"
         copies += f"| {about['title']} | {megabytes(jpeg[0])} | {megabytes(jpeg[1])} | {close} dB |\n"
         total += sum(jpeg)
+        heavy += sum(png)
     width, height = facts["width"], facts["height"]
     return PAGE.format(
         masters=masters,
         copies=copies,
         total=megabytes(total),
+        all_masters=megabytes(heavy),
         largest=megabytes(LARGEST),
         least=f"{LEAST:.0f}",
         width=width,
@@ -103,6 +111,13 @@ def faults(root, names, closeness):
     return found
 
 
+def readme_faults(root, text):
+    """Each total that the README gives and docs/BENCHMARKS.md does not."""
+    known = set(re.findall(r"take (\S+ MB)\.", text))
+    said = re.findall(r"(?:take about|holds the PNG masters, about|(?:files|masters) \|) (\d\S* MB)", (root / "README.md").read_text(encoding="utf-8"))
+    return [f"README.md says {size}, and the files take {' and '.join(sorted(known))}" for size in said if size not in known]
+
+
 def main(args, root=ROOT):
     """Measure, write or compare. What is wrong comes back as text."""
     facts = tomllib.loads((root / "data/wallpapers.toml").read_text(encoding="utf-8"))
@@ -111,7 +126,7 @@ def main(args, root=ROOT):
     if "--measure" in args:
         with ThreadPoolExecutor(2) as pool:
             rows = "".join(pool.map(lambda name: measure(root, name), names))
-        record.write_text("# SPDX-License-Identifier: MIT OR Apache-2.0\n# Made by `make measure`.\n" + rows, encoding="utf-8")
+        record.write_text(RECORD + rows, encoding="utf-8")
     closeness = tomllib.loads(record.read_text(encoding="utf-8"))
     if found := faults(root, names, closeness):
         return "\n".join(found)
@@ -120,7 +135,7 @@ def main(args, root=ROOT):
         file.write_text(text, encoding="utf-8")
     elif not file.is_file() or file.read_text(encoding="utf-8") != text:
         return "docs/BENCHMARKS.md is not what the pictures say: run make sizes"
-    return None
+    return "\n".join(readme_faults(root, text)) or None
 
 
 if __name__ == "__main__":

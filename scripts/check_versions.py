@@ -28,6 +28,7 @@ CHANGES = rf"^## \[?v?{NUMBER}"
 PLACES = {
     "CITATION.cff": rf"^version: \"?{NUMBER}",
     "man/*.[1-8]": rf"^\.TH \S+ \d \S+ \"[^\"]*?{NUMBER}\"",
+    "PKGBUILD": rf"^pkgver={NUMBER}$",
     "pkg/arch/PKGBUILD": rf"^pkgver={NUMBER}$",
     "pkg/debian/changelog": rf"^\S+ \({NUMBER}-",
 }

@@ -66,3 +66,7 @@ overview: ## Draw the picture of the README, for cloudcdn.pro (ImageMagick)
 .PHONY: release
 release: ## Make every file of a release twice, and compare. It sends nothing
 	@python3 scripts/release.py try
+
+.PHONY: licences
+licences: ## Every file names its licence. Needs reuse
+	@reuse lint --quiet

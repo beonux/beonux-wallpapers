@@ -14,6 +14,8 @@ The PNG masters:
 | Boat | 16.5 MB | 20.1 MB |
 | Jetty | 14.2 MB | 15.2 MB |
 
+Together the masters take 192.1 MB.
+
 The JPEG copies, which are installed:
 
 | File | Dark | Light | Closeness to the master, dark and light |

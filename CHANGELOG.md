@@ -11,6 +11,9 @@
 
 ### Changes
 
+- Build the package in a clean Arch Linux for every push, install it and compare every picture.
+- Take every size in the README from the pictures: it said 30 MB on one line and 33 MB on another. `make check` compares them, and the version in `PKGBUILD`.
+- Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.

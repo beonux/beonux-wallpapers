@@ -20,3 +20,7 @@ Nothing is released yet. The names below are those that a release will have.
 `make release` rehearses the whole way on your computer, and sends nothing. It packs the last commit, unpacks it in an empty folder and runs `make install DESTDIR=result` there. It does this twice, and stops when one byte differs. So the source is complete, and the same commit gives the same files.
 
 A signed tag starts the same program on GitHub. It makes a draft, and the owner publishes it. Two steps run only then, so a rehearsal cannot show them: the signature that says who built the files, and the draft itself.
+
+## On Arch Linux
+
+[PKGBUILD](../PKGBUILD) makes a package of this folder with `makepkg`. CI does that for every push in a clean Arch Linux: it installs the package, compares every picture, and takes it away again. `make check` holds its version.

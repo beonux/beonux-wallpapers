@@ -8,4 +8,4 @@
 | Made from | Five photos and one drawing | A drawing program |
 | Largest size | 6016 × 3384 | 3840 × 2160 |
 
-The six new ones are not part of the Beonux system image yet.
+Beonux 0.0.1 is built with the six new ones, at a commit that beonux-core names. No image is released yet.

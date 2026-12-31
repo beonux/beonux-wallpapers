@@ -74,7 +74,7 @@ On Arch Linux and its relatives, `makepkg -si` builds the same files as a packag
 
 ## Requirements
 
-Any program that opens JPEG files. The twelve files take about 30 MB once installed. The clone also holds the PNG masters, about 181 MB. A picture takes about 81 MB of memory once it is open, before a desktop makes it smaller for the screen.
+Any program that opens JPEG files. The twelve files take about 33.0 MB once installed. The clone also holds the PNG masters, about 192.1 MB. An open picture needs about 81 MB of memory, before a desktop makes it smaller for the screen.
 
 ---
 
@@ -161,7 +161,7 @@ Nothing here runs on your computer, so there is no speed to measure. What counts
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
 | Twelve installed files | 33.0 MB | JPEG, quality 93, full colour detail |
-| Twelve masters | 192 MB | PNG, 8 bits for each colour |
+| Twelve masters | 192.1 MB | PNG, 8 bits for each colour |
 | Smallest and largest file | 1.3 MB and 4.0 MB | Dark peak and light balloon, JPEG |
 
 See [the sizes](docs/BENCHMARKS.md).

@@ -36,13 +36,15 @@ class Sizes(unittest.TestCase):
         for look, size in (("dark", 1_200_000), ("light", 2_340_000)):
             (self.root / f"wallpapers/sea-{look}.png").write_bytes(bytes(size * 5))
             (self.root / f"jpeg/sea-{look}.jpg").write_bytes(bytes(size))
+        self.readme = self.root / "README.md"
+        self.readme.write_text("The files take about 3.5 MB once installed.\n| Twelve masters | 17.7 MB |\n")
         with compared(1, "47.26 (0.47)"):
             self.assertIsNone(sizes.main(["--measure"], self.root))
 
     def test_the_page_says_the_sizes_the_closeness_and_the_sum(self):
         """All of it comes from the files and the record."""
         text = (self.root / "docs/BENCHMARKS.md").read_text()
-        for row in ("| Sea | 6.0 MB | 11.7 MB |", "| Sea | 1.2 MB | 2.3 MB | 47.3 and 47.3 dB |", "take 3.5 MB.", "about 4 MB."):
+        for row in ("| Sea | 6.0 MB | 11.7 MB |", "| Sea | 1.2 MB | 2.3 MB | 47.3 and 47.3 dB |", "take 3.5 MB.", "take 17.7 MB.", "about 4 MB."):
             self.assertIn(row, text)
         self.assertIsNone(sizes.main([], self.root))
 
@@ -60,6 +62,11 @@ class Sizes(unittest.TestCase):
         """The old result is about another file."""
         (self.root / "jpeg/sea-dark.jpg").write_bytes(b"new")
         self.assertRegex(sizes.main(["--write"], self.root), r"^sea-dark: not compared .* make measure$")
+
+    def test_a_total_in_the_readme_that_the_files_do_not_have_is_named(self):
+        """The README once said 30 MB on one line and 33.0 MB on another."""
+        self.readme.write_text("The files take about 3 MB once installed.\n")
+        self.assertEqual(sizes.main([], self.root), "README.md says 3 MB, and the files take 17.7 MB and 3.5 MB")
 
     def test_a_picture_that_is_too_big_or_too_coarse_is_named(self):
         """Both are told at once."""

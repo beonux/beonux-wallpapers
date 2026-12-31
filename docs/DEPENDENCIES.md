@@ -17,6 +17,8 @@ The lock files hold 1 package. `dependency-baseline.json` keeps that number and 
 | Program | Why it is here |
 | --- | --- |
 | ruff | Checks the style and complexity of the Python code. Needs no other package. |
+| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
+| Arch Linux | A container in CI, held by its checksum, builds and installs the package. Our other repositories use the same one. |
 | ImageMagick | Makes the JPEG copies and compares them with the masters. Only when a picture changes. |
 
 Python itself comes with its standard library, and our programs use nothing else.
