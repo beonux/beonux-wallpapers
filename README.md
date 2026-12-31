@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/beonux/beonux-wallpapers/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-wallpapers/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/beonux-wallpapers/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-wallpapers"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-3E429A?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-wallpapers"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-wallpapers?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/19078"><img src="https://img.shields.io/cii/percentage/19078?style=for-the-badge&amp;label=OpenSSF%20Best%20Practices&amp;logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
@@ -63,7 +63,7 @@
 Copy the twelve JPEG files into `/usr/share/beonux/wallpapers`:
 
 ```sh
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-wallpapers.git
+git clone https://github.com/beonux/beonux-wallpapers.git
 cd beonux-wallpapers
 sudo make install
 ```
