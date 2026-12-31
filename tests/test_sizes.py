@@ -44,7 +44,13 @@ class Sizes(unittest.TestCase):
     def test_the_page_says_the_sizes_the_closeness_and_the_sum(self):
         """All of it comes from the files and the record."""
         text = (self.root / "docs/BENCHMARKS.md").read_text()
-        for row in ("| Sea | 6.0 MB | 11.7 MB |", "| Sea | 1.2 MB | 2.3 MB | 47.3 and 47.3 dB |", "take 3.5 MB.", "take 17.7 MB.", "about 4 MB."):
+        for row in (
+            "| Sea | 6.0 MB | 11.7 MB |",
+            "| Sea | 1.2 MB | 2.3 MB | 47.3 and 47.3 dB |",
+            "take 3.5 MB.",
+            "take 17.7 MB.",
+            "about 4 MB.",
+        ):
             self.assertIn(row, text)
         self.assertIsNone(sizes.main([], self.root))
 

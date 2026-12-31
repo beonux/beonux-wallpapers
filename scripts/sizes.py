@@ -114,7 +114,9 @@ def faults(root, names, closeness):
 def readme_faults(root, text):
     """Each total that the README gives and docs/BENCHMARKS.md does not."""
     known = set(re.findall(r"take (\S+ MB)\.", text))
-    said = re.findall(r"(?:take about|holds the PNG masters, about|(?:files|masters) \|) (\d\S* MB)", (root / "README.md").read_text(encoding="utf-8"))
+    said = re.findall(
+        r"(?:take about|holds the PNG masters, about|(?:files|masters) \|) (\d\S* MB)", (root / "README.md").read_text(encoding="utf-8")
+    )
     return [f"README.md says {size}, and the files take {' and '.join(sorted(known))}" for size in said if size not in known]
 
 
