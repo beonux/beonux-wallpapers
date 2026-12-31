@@ -4,6 +4,9 @@
 
 ## [0.0.1] - unreleased
 
+- List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
+- Check every link in the Markdown files in `make check`.
+- Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Make the page of the sizes from the pictures, and hold each installed picture to 4.5 MB and 44 dB in `make check`.
 - Hold the format of the Python code in CI, next to its style.
 - Six wallpapers: balloon, peak, peacock, golden light, boat and jetty, each dark and light, 6016 by 3384 pixels.

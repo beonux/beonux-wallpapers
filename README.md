@@ -229,6 +229,9 @@ The repository holds pictures and a few checks. Nothing in it runs after you ins
 - [How the pieces fit](docs/ARCHITECTURE.md)
 - [How to work on it](DEVELOPMENT.md)
 - [Handbook](https://wiki.beonux.com/)
+- [What comes from other people](docs/DEPENDENCIES.md)
+- [Check who signed it](docs/VERIFYING.md)
+- [Decisions](docs/adr/README.md)
 
 ---
 
