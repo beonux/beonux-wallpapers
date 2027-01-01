@@ -11,6 +11,7 @@
 
 ### Changes
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - A manual: choose a picture, install the six on another Linux, and remove them.
 - Refuse to release a version whose heading still says that it is not released.
 - Hold every package that a check installs by its checksum.
